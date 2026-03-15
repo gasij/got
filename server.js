@@ -8,14 +8,8 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const app = express();
 
 const YANDEX_LLM_URL = "https://llm.api.cloud.yandex.net/foundationModels/v1/completion";
+//auth
 
-function getAuth() {
-  const apiKey = process.env.YC_API_KEY?.trim();
-  const iam = process.env.YC_IAM_TOKEN?.trim();
-  if (apiKey) return { type: "Api-Key", value: apiKey };
-  if (iam) return { type: "Bearer", value: iam };
-  return null;
-}
 
 function getModelUri() {
   return process.env.YANDEX_MODEL_URI?.trim() || "gpt://b1gaue235t235bb9gngg/yandexgpt-lite/rc";
@@ -53,16 +47,9 @@ app.post("/api/chat", async (req, res) => {
     },
     messages: yandexMessages,
   };
+  //post 
 
-  try {
-    const response = await fetch(YANDEX_LLM_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `${auth.type} ${auth.value}`,
-      },
-      body: JSON.stringify(body),
-    });
+  
 
     const data = await response.json().catch(() => ({}));
 
@@ -102,13 +89,11 @@ app.post("/api/chat", async (req, res) => {
 const basePort = Number(process.env.PORT) || 3000;
 const maxPort = basePort + 10;
 
-function tryListen(p) {
-  const server = app.listen(p, () => {
-    console.log(`Сервер: http://localhost:${server.address().port}`);
-    if (!getAuth()) {
-      console.warn("Предупреждение: YC_API_KEY или YC_IAM_TOKEN не задан. Добавьте в .env");
-    }
-  });
+//listenserver
+
+
+//openserver
+
 
   server.on("error", (err) => {
     if (err.code === "EADDRINUSE" && p < maxPort) {
